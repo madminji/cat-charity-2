@@ -10,6 +10,7 @@ from app.api.validators import (
     check_project_before_edit,
 )
 from app.core.db import get_async_session
+from app.core.user import current_superuser
 from app.crud.charity_project import charity_project_crud
 from app.crud.donation import donation_crud
 from app.schemas.charity_project import (
@@ -39,6 +40,7 @@ async def get_all_charity_projects(
 @router.post(
     '/',
     response_model=CharityProjectDB,
+    dependencies=[Depends(current_superuser)],
     summary='Создать проект',
     response_description='Созданный целевой проект.',
 )
@@ -61,6 +63,7 @@ async def create_charity_project(
 @router.patch(
     '/{project_id}',
     response_model=CharityProjectDB,
+    dependencies=[Depends(current_superuser)],
     summary='Редактировать проект',
     response_description='Обновлённый целевой проект.',
 )
@@ -87,6 +90,7 @@ async def update_charity_project(
 @router.delete(
     '/{project_id}',
     response_model=CharityProjectDB,
+    dependencies=[Depends(current_superuser)],
     summary='Удалить проект',
     response_description='Удалённый целевой проект.',
 )

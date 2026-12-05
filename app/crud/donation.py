@@ -1,4 +1,23 @@
-from app.crud.base import CRUDBase
-from app.models.donation import Donation
+from sqlalchemy import select
+from sqlalchemy.ext.asyncio import AsyncSession
 
-donation_crud = CRUDBase(Donation)
+from app.crud.base import CRUDBase
+from app.models import Donation, User
+
+
+class CRUDDonations(CRUDBase):
+    async def get_by_user(
+            self,
+            user: User,
+            session: AsyncSession,
+    ):
+        donations = await session.execute(
+            select(Donation).where(
+                Donation.user_id == user.id,
+            )
+        )
+        donations = donations.scalars().all()
+        return donations
+
+
+donation_crud = CRUDDonations(Donation)
