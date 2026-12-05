@@ -2,10 +2,15 @@ from typing import Annotated, Optional, Union
 
 from fastapi import Depends, Request
 from fastapi_users import (
-    BaseUserManager, FastAPIUsers, IntegerIDMixin, InvalidPasswordException
+    BaseUserManager,
+    FastAPIUsers,
+    IntegerIDMixin,
+    InvalidPasswordException,
 )
 from fastapi_users.authentication import (
-    AuthenticationBackend, BearerTransport, JWTStrategy
+    AuthenticationBackend,
+    BearerTransport,
+    JWTStrategy,
 )
 from fastapi_users_db_sqlalchemy import SQLAlchemyUserDatabase
 from sqlalchemy.ext.asyncio import AsyncSession
@@ -14,6 +19,9 @@ from app.core.config import settings
 from app.core.db import get_async_session
 from app.models.user import User
 from app.schemas.user import UserCreate
+
+PASSWORD_MIN_LENGTH = 3
+TOKEN_LIFETIME_SECONDS = 3600
 
 
 async def get_user_db(
@@ -26,7 +34,10 @@ bearer_transport = BearerTransport(tokenUrl='auth/jwt/login')
 
 
 def get_jwt_strategy() -> JWTStrategy:
-    return JWTStrategy(secret=settings.secret, lifetime_seconds=3600)
+    return (JWTStrategy
+            (secret=settings.secret,
+             lifetime_seconds=TOKEN_LIFETIME_SECONDS)
+            )
 
 
 auth_backend = AuthenticationBackend(
@@ -42,8 +53,11 @@ class UserManager(IntegerIDMixin, BaseUserManager[User, int]):
             password: str,
             user: Union[UserCreate, User],
     ) -> None:
-        if len(password) < 3:
-            error = 'Пароль должен содержать не менее 3 символов'
+        if len(password) < PASSWORD_MIN_LENGTH:
+            error = (
+                'Пароль должен содержать не менее '
+                f'{PASSWORD_MIN_LENGTH} символов'
+            )
             raise InvalidPasswordException(
                 reason=error
             )

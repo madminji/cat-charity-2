@@ -7,7 +7,7 @@ from app.core.constants import (
     DESCRIPTION_MIN_LENGTH,
     MIN_AMOUNT,
     NAME_MAX_LENGTH,
-    NAME_MIN_LENGTH
+    NAME_MIN_LENGTH,
 )
 
 

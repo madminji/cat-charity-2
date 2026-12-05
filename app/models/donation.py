@@ -1,6 +1,6 @@
 from typing import Optional
 
-from sqlalchemy import Integer, ForeignKey, Text
+from sqlalchemy import ForeignKey, Integer, Text
 from sqlalchemy.orm import Mapped, mapped_column
 
 from app.models.base import InvestmentBase
