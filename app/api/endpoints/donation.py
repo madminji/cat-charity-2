@@ -59,7 +59,8 @@ async def create_donation(
 @router.get(
     '/my',
     response_model=list[DonationDB],
-    response_model_exclude={'user_id'},
+    summary='Мои пожертвования',
+    response_description='Список пожертвований пользователя.',
 )
 async def get_my_donations(
         session: SessionDep,

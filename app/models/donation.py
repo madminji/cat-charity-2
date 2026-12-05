@@ -14,5 +14,4 @@ class Donation(InvestmentBase):
             'user.id',
             name='fk_donation_user_id_user'
         ),
-        nullable=True
     )
