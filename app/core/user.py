@@ -1,3 +1,4 @@
+import logging
 from typing import Annotated, Optional, Union
 
 from fastapi import Depends, Request
@@ -22,6 +23,8 @@ from app.schemas.user import UserCreate
 
 PASSWORD_MIN_LENGTH = 3
 TOKEN_LIFETIME_SECONDS = 3600
+
+logger = logging.getLogger(__name__)
 
 
 async def get_user_db(
@@ -70,7 +73,7 @@ class UserManager(IntegerIDMixin, BaseUserManager[User, int]):
     async def on_after_register(
             self, user: User, request: Optional[Request] = None
     ):
-        print(f'Пользователь {user.email} зарегистрирован.')
+        logger.info('Пользователь %s зарегистрирован.', user.email)
 
 
 async def get_user_manager(user_db=Depends(get_user_db)):
